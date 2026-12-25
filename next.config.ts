@@ -18,6 +18,18 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // El enlace a la cotización que recibe el cliente (impresoracolor.cl/cotizacion/<código>).
+  // El PDF lo arma y lo entrega Gestión; aquí solo se muestra con el dominio de la imprenta.
+  // No quitar: los enlaces ya enviados a clientes dejarían de abrir (duran 90 días).
+  async rewrites() {
+    return [
+      {
+        source: "/cotizacion/:codigo",
+        destination: "https://gestion-impresoracolor.vercel.app/cotizacion/:codigo",
+      },
+    ];
+  },
+
   // Headers de seguridad de bajo riesgo (BLOQUE 4 de la corrección
   // pre-lanzamiento). A propósito NO se agrega un Content-Security-Policy
   // completo todavía: el sitio carga Flow.cl, Google Ads/Analytics, Meta
