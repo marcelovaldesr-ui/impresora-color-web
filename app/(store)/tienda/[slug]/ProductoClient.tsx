@@ -151,6 +151,12 @@ export default function ProductoClient({
         },
       ],
     })
+    trackMeta('ViewContent', {
+      content_name: producto.nombre,
+      content_ids: [producto.slug],
+      content_type: 'product',
+      currency: 'CLP',
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [producto.slug])
 

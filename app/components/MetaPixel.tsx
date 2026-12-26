@@ -29,7 +29,10 @@ import { useEffect } from "react";
  * en la página de confirmación, junto al trackPurchase de GA4 — no antes de
  * que la tienda reabra.
  */
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+// ID público del píxel "Tienda impresoracolor.cl" (cuenta publicitaria Impresora Color,
+// creado el 26-dic-2026). No es secreto: viaja en el HTML. La variable de entorno, si
+// existe, manda sobre este valor.
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1904903363852699";
 
 declare global {
   interface Window {
@@ -37,11 +40,23 @@ declare global {
   }
 }
 
-/** Dispara un evento estándar del píxel (no hace nada si fbq no cargó). */
+/**
+ * Dispara un evento estándar del píxel. Si fbq todavía no carga (el script va
+ * "afterInteractive" y los efectos de la página corren antes), reintenta hasta
+ * 10 segundos: sin esto se perdían la vista de producto al llegar desde un
+ * anuncio y la COMPRA al volver de pagar en Flow.
+ */
 export function trackMeta(evento: string, datos?: Record<string, unknown>) {
-  if (typeof window !== "undefined" && typeof window.fbq === "function") {
-    window.fbq("track", evento, datos ?? {});
-  }
+  if (typeof window === "undefined" || !META_PIXEL_ID) return;
+  let intentos = 0;
+  const enviar = () => {
+    if (typeof window.fbq === "function") {
+      window.fbq("track", evento, datos ?? {});
+    } else if (intentos++ < 40) {
+      window.setTimeout(enviar, 250);
+    }
+  };
+  enviar();
 }
 
 /** Registra la compra en Meta Pixel con deduplicación por sesión. */
@@ -50,7 +65,7 @@ export function trackMetaPurchase(datos: {
   valor: number;
   items: Array<{ item_id: string; quantity: number; price: number }>;
 }) {
-  if (typeof window === "undefined" || typeof window.fbq !== "function") return;
+  if (typeof window === "undefined" || !META_PIXEL_ID) return;
   const clave = `ic_meta_purchase_${datos.orden}`;
   try {
     if (window.sessionStorage.getItem(clave)) return;
