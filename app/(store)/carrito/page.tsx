@@ -126,7 +126,7 @@ export default function CarritoPage() {
             <span>🔒</span> Pago seguro vía Flow.cl · Tarjetas y transferencia
           </p>
           <p>Boleta electrónica · Revisamos tu archivo antes de imprimir</p>
-          <p>Retiro en Arauco 1060, Chillán · Lun a Vie de 9:00 a 18:00</p>
+          <p>Retiro en Arauco 1060, Chillán (lun a vie, 9:00 a 18:00) o envío por pagar</p>
         </div>
       </div>
 

@@ -5,14 +5,14 @@ import PaginaLegal, { Seccion, Destacado } from '@/app/components/PaginaLegal'
 export const metadata: Metadata = {
   title: 'Términos y Condiciones | Impresora Color Ltda',
   description:
-    'Términos y condiciones de compra de la tienda online de Impresora Color Ltda: plazos, retiro en tienda, garantía y derecho a retracto.',
+    'Términos y condiciones de compra de la tienda online de Impresora Color Ltda: plazos, retiro y envío, garantía y derecho a retracto.',
   alternates: { canonical: '/terminos' },
   robots: { index: true, follow: true },
 }
 
 export default function TerminosPage() {
   return (
-    <PaginaLegal titulo="Términos y Condiciones" actualizado="6 de agosto de 2026">
+    <PaginaLegal titulo="Términos y Condiciones" actualizado="26 de diciembre de 2026">
       <p>
         Estos términos regulan las compras realizadas en la tienda online de Impresora Color Ltda.
         Al completar una compra, declaras haberlos leído y aceptado.
@@ -103,12 +103,18 @@ export default function TerminosPage() {
         </p>
       </Seccion>
 
-      <Seccion n={7} titulo="Entrega: solo retiro en tienda">
+      <Seccion n={7} titulo="Entrega: retiro en tienda o envío por pagar">
         <Destacado>
-          Por ahora <strong>no realizamos despachos</strong>. Todos los pedidos de la tienda online se
-          retiran presencialmente en <strong>Arauco 1060, Chillán</strong>, de{' '}
-          <strong>lunes a viernes de 9:00 a 18:00 horas</strong>, en horario continuado.
+          Puedes retirar tu pedido en <strong>Arauco 1060, Chillán</strong>, de{' '}
+          <strong>lunes a viernes de 9:00 a 18:00 horas</strong>, en horario continuado, o pedir{' '}
+          <strong>envío por pagar</strong> a donde nos indiques.
         </Destacado>
+        <p>
+          <strong>Envío por pagar:</strong> lo mandamos por bus o empresa de envíos, según lo que
+          coordinemos contigo por WhatsApp. El flete no está incluido en el precio de la tienda: lo
+          pagas a la empresa que lo transporta, según su tarifa. El plazo de producción no incluye el
+          tiempo de viaje.
+        </p>
         <p>
           Te avisaremos cuando tu pedido esté listo. Para retirarlo basta con indicar tu número de
           orden.
@@ -149,7 +155,7 @@ export default function TerminosPage() {
           Ley N° 19.496 sobre Protección de los Derechos de los Consumidores (modificada por la Ley
           N° 21.398, vigente desde marzo de 2022). Si tu pedido presenta un defecto de fabricación, no
           es apto para el uso al que está destinado, o no corresponde a lo que compraste, tienes{' '}
-          <strong>6 meses desde que retiras el pedido</strong> para elegir, a tu criterio, entre:
+          <strong>6 meses desde que retiras o recibes el pedido</strong> para elegir, a tu criterio, entre:
         </Destacado>
         <ul className="list-disc pl-5 space-y-1.5">
           <li><strong>Reparación</strong> gratuita (en nuestro caso, reimpresión).</li>
@@ -164,7 +170,7 @@ export default function TerminosPage() {
         </p>
         <p>
           Además de la garantía legal, si nos informas dentro de los <strong>7 días corridos</strong>{' '}
-          siguientes al retiro sobre un posible defecto imputable a Impresora Color, priorizaremos su
+          siguientes al retiro o la recepción sobre un posible defecto imputable a Impresora Color, priorizaremos su
           revisión y, cuando corresponda, la reimpresión sin costo. Esta política de atención rápida
           es <strong>adicional y no limita ni reemplaza</strong> los derechos que otorga la garantía
           legal: pasado ese plazo rápido, tus 6 meses de garantía legal siguen disponibles igual.

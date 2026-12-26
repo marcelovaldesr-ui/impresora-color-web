@@ -2,13 +2,14 @@
 
 import { useState } from 'react'
 import { formatCLP } from '@/lib/productos'
+import { esEnvio } from '@/lib/entrega'
 import type { Pedido, EstadoPedido } from '@/lib/supabase'
 
 const ESTADOS: Record<EstadoPedido, { label: string; color: string }> = {
   pendiente_pago: { label: 'Pendiente pago', color: 'bg-yellow-100 text-yellow-800' },
   pagado: { label: 'Pagado', color: 'bg-blue-100 text-blue-800' },
   en_produccion: { label: 'En producción', color: 'bg-purple-100 text-purple-800' },
-  listo: { label: 'Listo para retiro', color: 'bg-green-100 text-green-800' },
+  listo: { label: 'Listo', color: 'bg-green-100 text-green-800' },
   entregado: { label: 'Entregado', color: 'bg-gray-100 text-gray-600' },
   cancelado: { label: 'Cancelado', color: 'bg-red-100 text-red-700' },
 }
@@ -203,6 +204,11 @@ export default function AdminPedidosClient({ pedidosIniciales }: { pedidosInicia
                     <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${estadoInfo.color}`}>
                       {estadoInfo.label}
                     </span>
+                    {esEnvio(pedido.opciones) && (
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800">
+                        Con envío
+                      </span>
+                    )}
                     {faltaArchivo(pedido) && (
                       <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white">
                         ⚠ Falta archivo
@@ -267,7 +273,9 @@ export default function AdminPedidosClient({ pedidosIniciales }: { pedidosInicia
                     <a
                       href={waLink(
                         pedido.cliente_telefono,
-                        `Hola ${pedido.cliente_nombre}, somos Impresora Color. Tu pedido ${pedido.numero_orden} (${pedido.producto_nombre}) ya está listo para retirar en Arauco 1060, Chillán, de lunes a viernes de 9:00 a 18:00. ¡Te esperamos!`
+                        esEnvio(pedido.opciones)
+                          ? `Hola ${pedido.cliente_nombre}, somos Impresora Color. Tu pedido ${pedido.numero_orden} (${pedido.producto_nombre}) ya está listo. ¿Por qué bus o empresa te lo mandamos? El flete va por pagar.`
+                          : `Hola ${pedido.cliente_nombre}, somos Impresora Color. Tu pedido ${pedido.numero_orden} (${pedido.producto_nombre}) ya está listo para retirar en Arauco 1060, Chillán, de lunes a viernes de 9:00 a 18:00. ¡Te esperamos!`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -328,6 +336,8 @@ export default function AdminPedidosClient({ pedidosIniciales }: { pedidosInicia
                   <p>
                     {avisoListo.whatsapp === 'enviado'
                       ? 'WhatsApp enviado por el bot.'
+                      : avisoListo.whatsapp === 'envio_a_mano'
+                        ? 'Va con envío: coordínalo con el botón verde.'
                       : avisoListo.whatsapp === 'no_configurado'
                         ? 'WhatsApp automático sin configurar: usa el botón verde.'
                         : 'No se pudo enviar el WhatsApp: usa el botón verde.'}

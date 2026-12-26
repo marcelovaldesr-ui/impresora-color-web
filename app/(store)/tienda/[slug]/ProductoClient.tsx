@@ -631,7 +631,7 @@ export default function ProductoClient({
               {[
                 'Recibes un correo con tu número de orden.',
                 'Revisamos tu archivo. Si algo no sirve para imprenta, te escribimos antes de producir.',
-                'Te avisamos cuando esté listo para retirar en Arauco 1060, Chillán.',
+                'Te avisamos cuando esté listo: lo retiras en Arauco 1060, Chillán, o te lo enviamos por pagar.',
               ].map((paso, i) => (
                 <li key={paso} className="flex gap-3 text-sm text-gray-600">
                   <span className="shrink-0 w-5 h-5 rounded-full bg-[#2D3E9F] text-white text-[11px] font-bold flex items-center justify-center">

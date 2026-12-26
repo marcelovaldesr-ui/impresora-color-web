@@ -47,8 +47,8 @@ export default async function TiendaPage() {
           Imprime online en Chillán
         </h1>
         <p className="text-gray-600 text-lg max-w-xl mx-auto">
-          Elige tu producto, sube el diseño y paga. Lo produces con nosotros y lo retiras en
-          días, sin cotizar ni esperar respuesta.
+          Elige tu producto, sube el diseño y paga. Lo retiras en Chillán o te lo
+          enviamos por pagar, sin cotizar ni esperar respuesta.
         </p>
         <p className="text-sm text-gray-500 mt-2">
           ¿Necesitas diseño o algo diferente?{' '}
@@ -169,8 +169,8 @@ export default async function TiendaPage() {
             d: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
           },
           {
-            title: 'Retiro en tienda',
-            desc: 'Listo en 1–3 días hábiles. Arauco 1060, Chillán.',
+            title: 'Retiro o envío',
+            desc: 'Listo en 1–3 días hábiles. Retiro en Arauco 1060 o envío por pagar.',
             d: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6',
           },
         ].map((item) => (

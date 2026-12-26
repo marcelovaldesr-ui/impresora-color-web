@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase'
 import { formatCLP } from '@/lib/productos'
 import LimpiarCarrito from './LimpiarCarrito'
 import TrackCompra from './TrackCompra'
+import { CLAVE_ENTREGA, esEnvio } from '@/lib/entrega'
 import { retornoValido } from '@/lib/firmaRetorno'
 
 const WHATSAPP = 'https://wa.me/56998441157'
@@ -117,7 +118,7 @@ export default async function ConfirmacionPage({
                 <div key={item.numero_orden} className="flex justify-between gap-3">
                   <div>
                     <p className="font-medium text-gray-900">{item.producto_nombre}</p>
-                    <p className="text-xs text-gray-500">{Object.values(item.opciones ?? {}).join(' · ')}</p>
+                    <p className="text-xs text-gray-500">{Object.entries(item.opciones ?? {}).filter(([k]) => k !== CLAVE_ENTREGA).map(([, v]) => v).join(' · ')}</p>
                   </div>
                   <span className="font-medium shrink-0">{formatCLP(item.precio_total)}</span>
                 </div>
@@ -129,8 +130,10 @@ export default async function ConfirmacionPage({
               <span className="font-bold">{formatCLP(total)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500">Retiro</span>
-              <span className="font-medium">Arauco 1060, Chillán</span>
+              <span className="text-gray-500">{items.some((i) => esEnvio(i.opciones)) ? 'Entrega' : 'Retiro'}</span>
+              <span className="font-medium">
+                {items.some((i) => esEnvio(i.opciones)) ? 'Envío por pagar, coordinamos por WhatsApp' : 'Arauco 1060, Chillán'}
+              </span>
             </div>
           </div>
         )}

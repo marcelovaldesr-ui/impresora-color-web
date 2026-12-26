@@ -8,7 +8,7 @@ import { createHmac } from 'crypto'
 //   WHATSAPP_BOT_SECRET   Secreto compartido (el mismo valor en el bot). Firma cada llamada.
 // Si falta alguna, el aviso por WhatsApp se omite y el resto del flujo sigue igual.
 
-export type ResultadoWhatsapp = 'enviado' | 'fallido' | 'no_configurado'
+export type ResultadoWhatsapp = 'enviado' | 'fallido' | 'no_configurado' | 'envio_a_mano'
 
 export interface PedidoParaWhatsapp {
   id: string

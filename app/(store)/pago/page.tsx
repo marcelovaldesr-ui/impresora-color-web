@@ -7,6 +7,7 @@ import { useCarrito, precioItem } from '@/lib/carrito'
 import { formatCLP, calcularIVA } from '@/lib/productos'
 import { trackEcommerce } from '@/app/components/GoogleAds'
 import { trackMeta } from '@/app/components/MetaPixel'
+import { TEXTO_ENVIO } from '@/lib/entrega'
 import { telefonoValidoCL, MENSAJE_TELEFONO_INVALIDO } from '@/lib/telefono'
 
 export default function PagoPage() {
@@ -15,6 +16,8 @@ export default function PagoPage() {
   const { neto, iva } = calcularIVA(totalPrecio)
 
   const [form, setForm] = useState({ nombre: '', email: '', telefono: '' })
+  const [entrega, setEntrega] = useState<'retiro' | 'envio'>('retiro')
+  const [envio, setEnvio] = useState({ comuna: '', detalle: '' })
   const [aceptaTerminos, setAceptaTerminos] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -74,6 +77,7 @@ export default function PagoPage() {
           cliente_nombre: form.nombre,
           cliente_email: form.email,
           cliente_telefono: form.telefono,
+          entrega: entrega === 'envio' ? { tipo: 'envio', ...envio } : { tipo: 'retiro' },
           items: items.map((item) => ({
             producto_slug: item.productoSlug,
             opciones: item.opciones,
@@ -174,17 +178,64 @@ export default function PagoPage() {
           </div>
         </div>
 
-        {/* Retiro en tienda */}
-        <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
-          <h2 className="font-bold text-gray-900 mb-1.5">Retiro en tienda</h2>
-          <p className="text-sm text-gray-600">
-            Por ahora <strong>no hacemos despachos</strong>. Tu pedido se retira en{' '}
-            <strong>Arauco 1060, Chillán</strong>, de lunes a viernes de 9:00 a 18:00 hrs.
-          </p>
-          <p className="text-xs text-gray-500 mt-2">
-            Te avisamos apenas esté listo. Lo guardamos hasta por 60 días corridos.
-          </p>
-        </div>
+        {/* Entrega */}
+        <fieldset className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm space-y-3">
+          <legend className="sr-only">Cómo quieres recibir tu pedido</legend>
+          <p aria-hidden="true" className="font-bold text-gray-900">¿Cómo quieres recibirlo?</p>
+          {(
+            [
+              ['retiro', 'Retiro en Chillán', 'Arauco 1060, de lunes a viernes de 9:00 a 18:00 hrs. Lo guardamos hasta por 60 días corridos.'],
+              ['envio', 'Envío por pagar, a donde nos digas', TEXTO_ENVIO],
+            ] as const
+          ).map(([valor, titulo, desc]) => (
+            <label
+              key={valor}
+              className={`flex gap-3 items-start rounded-xl border p-4 cursor-pointer transition-colors ${
+                entrega === valor ? 'border-[#2D3E9F] bg-[#2D3E9F]/5' : 'border-gray-200'
+              }`}
+            >
+              <input
+                type="radio"
+                name="entrega"
+                value={valor}
+                checked={entrega === valor}
+                onChange={() => setEntrega(valor)}
+                className="mt-0.5 w-5 h-5 shrink-0 accent-[#E91E8F]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-gray-900">{titulo}</span>
+                <span className="block text-xs text-gray-600 leading-relaxed mt-0.5">{desc}</span>
+              </span>
+            </label>
+          ))}
+          {entrega === 'envio' && (
+            <div className="space-y-3 pt-1">
+              {(
+                [
+                  ['comuna', 'Comuna', 'Ej: Yungay', 80, true],
+                  ['detalle', 'Dirección o terminal de buses (opcional)', 'Ej: Calle Angamos 123, o terminal de Yungay', 160, false],
+                ] as const
+              ).map(([id, label, placeholder, max, requerido]) => (
+                <div key={id}>
+                  <label htmlFor={`envio-${id}`} className="block text-sm font-medium text-gray-700 mb-1">
+                    {label}
+                  </label>
+                  <input
+                    id={`envio-${id}`}
+                    type="text"
+                    placeholder={placeholder}
+                    maxLength={max}
+                    required={requerido}
+                    value={envio[id]}
+                    onChange={(e) => setEnvio((p) => ({ ...p, [id]: e.target.value }))}
+                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2D3E9F] focus:ring-1 focus:ring-[#2D3E9F] transition-colors"
+                  />
+                </div>
+              ))}
+              <p className="text-xs text-gray-500">El flete no está incluido en el total: lo cobra la empresa que lo lleva.</p>
+            </div>
+          )}
+        </fieldset>
 
         {/* Aceptacion de terminos */}
         <label className="flex gap-3 items-start cursor-pointer">

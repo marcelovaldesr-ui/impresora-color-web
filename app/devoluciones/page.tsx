@@ -37,7 +37,7 @@ export default function DevolucionesPage() {
         <Acordeon titulo="Garantía legal de 6 meses" abierto>
           <p>
             Todos nuestros productos tienen <strong>garantía legal de 6 meses</strong> desde que
-            retiras tu pedido, conforme a los artículos 19, 20 y 21 de la Ley N° 19.496 sobre
+            retiras o recibes tu pedido, conforme a los artículos 19, 20 y 21 de la Ley N° 19.496 sobre
             Protección de los Derechos de los Consumidores.
           </p>
           <p>
@@ -90,7 +90,7 @@ export default function DevolucionesPage() {
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
               Puedes informar el problema dentro de los <strong>6 meses</strong> de garantía legal
-              desde el retiro. Si nos avisas dentro de los primeros <strong>7 días corridos</strong>,
+              desde el retiro o la recepción. Si nos avisas dentro de los primeros <strong>7 días corridos</strong>,
               lo revisamos con prioridad.
             </li>
             <li>Se solicitarán fotografías o la revisión física del producto.</li>

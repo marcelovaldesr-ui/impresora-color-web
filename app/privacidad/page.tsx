@@ -31,7 +31,7 @@ export default function PrivacidadPage() {
 
       <Seccion n={2} titulo="Qué datos recopilamos">
         <ul className="list-disc pl-5 space-y-1.5">
-          <li><strong>De contacto:</strong> nombre, correo electrónico y teléfono.</li>
+          <li><strong>De contacto:</strong> nombre, correo electrónico y teléfono, y la comuna y dirección si pides envío.</li>
           <li><strong>Del pedido:</strong> productos, opciones elegidas, montos y estado.</li>
           <li><strong>Archivos de diseño</strong> que subes para imprimir.</li>
           <li>
@@ -47,7 +47,7 @@ export default function PrivacidadPage() {
 
       <Seccion n={3} titulo="Para qué los usamos">
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>Producir tu pedido y avisarte cuando esté listo para retiro.</li>
+          <li>Producir tu pedido y avisarte cuando esté listo, y coordinar el envío si lo pediste.</li>
           <li>Enviarte la confirmación de compra y la boleta.</li>
           <li>Responder tus consultas y resolver problemas con un trabajo.</li>
           <li>Cumplir obligaciones legales y tributarias.</li>
@@ -65,6 +65,7 @@ export default function PrivacidadPage() {
           <li><strong>Vercel</strong> — alojamiento del sitio y de los archivos de diseño.</li>
           <li><strong>Supabase</strong> — base de datos donde se registran los pedidos.</li>
           <li><strong>Resend</strong> — envío de los correos de confirmación.</li>
+          <li><strong>Bus o empresa de envíos</strong> — solo si pides envío: tu nombre, teléfono y destino.</li>
           <li><strong>Google</strong> (Google Analytics y Google Ads) — analítica del sitio y medición de nuestra publicidad.</li>
           <li><strong>Meta</strong> (Facebook e Instagram) — medición de nuestra publicidad en esas plataformas, cuando la tenemos activa.</li>
         </ul>

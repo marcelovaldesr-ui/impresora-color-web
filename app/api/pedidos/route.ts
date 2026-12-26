@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase'
 import { telefonoValidoCL, MENSAJE_TELEFONO_INVALIDO } from '@/lib/telefono'
+import { CLAVE_ENTREGA, textoEntrega } from '@/lib/entrega'
 import { precioServidor } from '@/lib/productos'
 import { cargarPreciosCatalogo } from '@/lib/precios-catalogo'
 import { NextRequest } from 'next/server'
@@ -72,6 +73,14 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: 'El correo electrónico no es válido.' }, { status: 400 })
   }
 
+  const entrega = (body.entrega ?? {}) as Record<string, unknown>
+  let envio: string | null = null
+  if (entrega.tipo === 'envio') {
+    const comuna = textoLimpio(entrega.comuna, 80)
+    if (!comuna) return Response.json({ error: 'Falta la comuna para el envío.' }, { status: 400 })
+    envio = textoEntrega(comuna, textoLimpio(entrega.detalle, 160))
+  }
+
   const items = Array.isArray(body.items) ? (body.items as ItemEntrada[]) : []
   if (items.length === 0) {
     return Response.json({ error: 'El carrito está vacío.' }, { status: 400 })
@@ -92,7 +101,7 @@ export async function POST(req: NextRequest) {
     validados.push({
       producto_nombre: r.producto.nombre,
       producto_slug: r.producto.slug,
-      opciones: r.opciones,
+      opciones: envio ? { ...r.opciones, [CLAVE_ENTREGA]: envio } : r.opciones,
       cantidad: r.cantidad,
       precio_total: r.precio,
       precio_neto: Math.round(r.precio / 1.19),

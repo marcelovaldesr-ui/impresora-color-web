@@ -23,7 +23,7 @@ export const PREGUNTAS = [
   },
   {
     q: "¿Puedo comprar online?",
-    a: "Sí. En impresoracolor.cl/tienda eliges el producto, subes tu diseño y pagas online con Flow. Te avisamos por WhatsApp cuando está listo para retirar en Arauco 1060, Chillán.",
+    a: "Sí. En impresoracolor.cl/tienda eliges el producto, subes tu diseño y pagas online con Flow. Lo retiras en Arauco 1060, Chillán, o te lo enviamos por pagar por bus o empresa de envíos.",
   },
   {
     q: "¿Tienen diseño gráfico?",

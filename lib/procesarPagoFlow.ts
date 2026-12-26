@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import { verificarPago } from '@/lib/flow'
 import { Resend } from 'resend'
+import { esEnvio } from '@/lib/entrega'
 import { escapeHtml } from '@/lib/escapeHtml'
 import { enviarVentaAGestion } from '@/lib/ventaGestion'
 
@@ -281,7 +282,11 @@ async function enviarEmails(items: FilaPedido[], grupo: string, montoDescuadrado
             items.some((i) => !i.archivo_url)
               ? 'Apenas recibamos tu archivo de diseño, tu pedido estará <strong>listo en 1 a 3 días hábiles</strong>.'
               : 'Tu pedido estará <strong>listo en 1 a 3 días hábiles</strong>.'
-          } Te avisaremos cuando puedas retirarlo en <strong>Arauco 1060, Chillán</strong>.</p>
+          } ${
+            items.some((i) => esEnvio(i.opciones))
+              ? 'Cuando esté listo te escribiremos por WhatsApp para coordinar el <strong>envío por pagar</strong>.'
+              : 'Te avisaremos cuando puedas retirarlo en <strong>Arauco 1060, Chillán</strong>.'
+          }</p>
           <p>¿Tienes dudas? <a href="${WHATSAPP}" style="color:#E91E8F">Escríbenos por WhatsApp</a></p>
           <p style="color:#777;font-size:12px;margin-top:16px">Para no perderte nuestros avisos, agrega <strong>pedidos@impresoracolor.cl</strong> a tus contactos. Si algún correo nuestro llega a la carpeta de correo no deseado, márcalo como &quot;No es correo no deseado&quot;.</p>
         </div>
@@ -307,7 +312,7 @@ async function enviarEmails(items: FilaPedido[], grupo: string, montoDescuadrado
     from: FROM,
     to: TO_INTERNO,
     replyTo: cliente.cliente_email,
-    subject: `Nuevo pedido pagado #${grupo} — ${clp(total)}`,
+    subject: `Nuevo pedido pagado #${grupo} — ${clp(total)}${items.some((i) => esEnvio(i.opciones)) ? ' — CON ENVÍO' : ''}`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
         <div style="background:#E91E8F;padding:24px;border-radius:8px 8px 0 0">
