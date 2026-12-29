@@ -35,6 +35,7 @@ export const NAV_SERVICIOS: NavCategoria[] = [
     color: "#47B7E8",
     items: [
       { label: "Talonarios", href: "/#servicio-talonarios" },
+      { label: "Talonario en el celular", href: "/#talonario-digital" },
       { label: "Tarjetas y Credenciales", href: "/#servicio-credenciales-fargo" },
       { label: "Lanyards", href: "/#servicio-lanyards" },
       { label: "Fotocopias", href: "/#servicio-fotocopias" },

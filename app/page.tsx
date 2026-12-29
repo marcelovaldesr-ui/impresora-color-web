@@ -7,6 +7,7 @@ import BandaEstadisticas from "./components/BandaEstadisticas";
 import OpcionesCotizar from "./components/OpcionesCotizar";
 import Servicios from "./components/Servicios";
 import MasProductos from "./components/MasProductos";
+import TalonarioDigital from "./components/TalonarioDigital";
 import Beneficios from "./components/Beneficios";
 import Testimonios from "./components/Testimonios";
 import EmpresasClientes from "./components/EmpresasClientes";
@@ -45,7 +46,8 @@ export default function Home() {
         <Reveal><OpcionesCotizar /></Reveal>
         <Reveal><Servicios /></Reveal>
         <Reveal><MasProductos /></Reveal>
-        <SeccionOnda colorArriba="#f9fafb" colorAbajo="#0F1730" />
+        <Reveal><TalonarioDigital /></Reveal>
+        <SeccionOnda colorArriba="#ffffff" colorAbajo="#0F1730" />
         <SeccionOnda colorArriba="#0F1730" colorAbajo="#F6F8FC" invertir />
         <Reveal><Beneficios /></Reveal>
         <Reveal><EmpresasClientes /></Reveal>
