@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
         source: "/cotizacion/:codigo",
         destination: "https://gestion-impresoracolor.vercel.app/cotizacion/:codigo",
       },
+      {
+        // La página donde un cliente ve sus facturas y avisa que pagó (dura 180 días).
+        source: "/pagar/:codigo",
+        destination: "https://gestion-impresoracolor.vercel.app/pagar/:codigo",
+      },
     ];
   },
 
